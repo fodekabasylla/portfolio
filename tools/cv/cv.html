@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>CV — Fodé Kaba Sylla</title>
+  <style>
+    @page { size: A4; margin: 0; }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #111827;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 9.2pt;
+      line-height: 1.42;
+    }
+
+    .page { width: 210mm; min-height: 297mm; }
+
+    .header {
+      background: #111827;
+      color: #f8fafc;
+      padding: 8mm 9mm 7mm;
+      display: flex;
+      align-items: center;
+      gap: 6mm;
+      border-bottom: 1.2mm solid #2563eb;
+    }
+
+    .photo {
+      width: 26mm;
+      height: 26mm;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 0.8mm solid #60a5fa;
+      flex: none;
+    }
+
+    .identity h1 {
+      margin: 0;
+      font-size: 23pt;
+      letter-spacing: 0.4pt;
+      line-height: 1.05;
+    }
+
+    .identity .role {
+      margin: 1.5mm 0 3mm;
+      color: #60a5fa;
+      font-size: 10.5pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6pt;
+    }
+
+    .identity .contact {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 8.2pt;
+    }
+
+    .identity .contact span:not(:last-child)::after {
+      content: "  •  ";
+      color: #2563eb;
+    }
+
+    .content { display: flex; min-height: 250mm; }
+
+    .sidebar {
+      width: 65mm;
+      flex: none;
+      background: #f1f5f9;
+      padding: 8mm 6mm 8mm 9mm;
+      border-right: 0.3mm solid #e2e8f0;
+    }
+
+    .main { flex: 1; padding: 8mm 9mm 8mm 8mm; }
+
+    h2 {
+      margin: 0 0 4mm;
+      padding-left: 2.5mm;
+      border-left: 1mm solid #2563eb;
+      color: #1e293b;
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: 0.8pt;
+    }
+
+    section { margin-bottom: 7mm; break-inside: avoid; }
+
+    ul { margin: 0; padding: 0; list-style: none; }
+
+    ul li {
+      position: relative;
+      padding-left: 3.5mm;
+      margin-bottom: 1.8mm;
+    }
+
+    ul li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1.7mm;
+      width: 1.4mm;
+      height: 1.4mm;
+      border-radius: 50%;
+      background: #2563eb;
+    }
+
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 2mm;
+      margin-bottom: 1.6mm;
+    }
+
+    .lang-row .level {
+      color: #2563eb;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .entry { margin-bottom: 5mm; break-inside: avoid; }
+
+    .entry-title {
+      margin: 0;
+      color: #111827;
+      font-size: 10pt;
+      font-weight: 700;
+    }
+
+    .entry-meta {
+      margin: 0.8mm 0 2mm;
+      color: #2563eb;
+      font-size: 8.2pt;
+      font-weight: 600;
+    }
+
+    .entry ul li { margin-bottom: 1mm; }
+
+    .objective { margin: 0; color: #334155; text-align: justify; }
+
+    .footnote {
+      margin-top: 6mm;
+      padding-top: 2mm;
+      border-top: 0.25mm solid #e2e8f0;
+      color: #64748b;
+      font-size: 7.5pt;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <img class="photo" src="../../public/images/profile.jpg" alt="Portrait de Fodé Kaba Sylla" />
+      <div class="identity">
+        <h1>FODÉ KABA SYLLA</h1>
+        <p class="role">Informaticien — Data Analyst</p>
+        <p class="contact">
+          <span>+224 623 18 37 21</span>
+          <span>amara.fodekabasylla@gmail.com</span>
+          <span>Conakry, Guinée</span>
+          <span>linkedin.com/in/fodé-kaba-sylla</span>
+        </p>
+      </div>
+    </header>
+
+    <div class="content">
+      <aside class="sidebar">
+        <section>
+          <h2>Compétences</h2>
+          <ul>
+            <li>Saisie rapide et précise des données</li>
+            <li>Maîtrise de Word, Excel et outils bureautiques</li>
+            <li>Vérification et contrôle des données</li>
+            <li>Organisation et respect des délais</li>
+            <li>Gestion des informations confidentielles</li>
+            <li>Travail en équipe et autonomie</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Langues</h2>
+          <div class="lang-row"><span>Français</span><span class="level">Courant</span></div>
+          <div class="lang-row"><span>Anglais</span><span class="level">Notions</span></div>
+          <div class="lang-row"><span>Arabe</span><span class="level">Notions</span></div>
+          <div class="lang-row"><span>Malinké, Soussou, Peul</span><span class="level">Nationales</span></div>
+        </section>
+
+        <section>
+          <h2>Formations complémentaires</h2>
+          <ul>
+            <li>Initiation à la Data Science — CJP (2024)</li>
+            <li>Initiation au Développement Web (React) — AGUIPE (2024)</li>
+            <li>Programme d’éducation à la paix et au développement durable — WFD Guinée (2024)</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Centres d’intérêt</h2>
+          <ul>
+            <li>Technologies numériques</li>
+            <li>Développement personnel</li>
+            <li>Travail collaboratif</li>
+          </ul>
+        </section>
+      </aside>
+
+      <main class="main">
+        <section>
+          <h2>Objectif</h2>
+          <p class="objective">
+            Informaticien de formation, je souhaite mettre mes compétences en saisie,
+            traitement et contrôle des données au service d'équipes data, en contribuant
+            à la fiabilité, à la rapidité et à la confidentialité des informations.
+          </p>
+        </section>
+
+        <section>
+          <h2>Expériences professionnelles</h2>
+
+          <div class="entry">
+            <p class="entry-title">Chef d’équipe — RGPH-4 (INS)</p>
+            <p class="entry-meta">Siguiri, Guinée | Juillet – Août 2025</p>
+            <ul>
+              <li>Encadrement d’agents recenseurs</li>
+              <li>Contrôle qualité et validation des données collectées</li>
+              <li>Suivi des délais et rapports d’activités</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <p class="entry-title">Téléconseiller — CALL-ME GUINÉE</p>
+            <p class="entry-meta">Conakry | Février – Juin 2025</p>
+            <ul>
+              <li>Mise à jour des informations clients</li>
+              <li>Saisie et suivi des dossiers</li>
+              <li>Traitement des réclamations</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <p class="entry-title">Formateur en informatique de base — African Leaders Group</p>
+            <p class="entry-meta">Conakry | Juillet – Octobre 2024</p>
+            <ul>
+              <li>Initiation à Word, Excel et outils numériques</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Formations académiques</h2>
+          <div class="entry">
+            <p class="entry-title">Licence en Informatique — Université de Labé</p>
+            <p class="entry-meta">2021 – 2024 | Obtenue en octobre 2024</p>
+          </div>
+          <div class="entry">
+            <p class="entry-title">Baccalauréat Unique — Complexe Scolaire Maman Aicha Condé</p>
+            <p class="entry-meta">2021</p>
+          </div>
+        </section>
+
+        <p class="footnote">CV redesigné — Fodé Kaba Sylla — Données d’après le CV original</p>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

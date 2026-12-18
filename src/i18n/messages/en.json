@@ -1,0 +1,133 @@
+{
+  "Metadata": {
+    "title": "Fodé Kaba Sylla — Professional portfolio",
+    "description": "Data Analyst, IT professional and aspiring AI specialist. Explore my background, skills and projects.",
+    "keywords": "Fodé Kaba Sylla, Data Analyst, IT professional, artificial intelligence, Python, React, SQL, Power BI, data analysis, Guinea, Conakry",
+    "ogImageAlt": "Professional portrait of Fodé Kaba Sylla"
+  },
+  "Accessibility": {
+    "skipToContent": "Skip to main content"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has been moved. Go back home or explore my projects.",
+    "backHome": "Back home",
+    "seeProjects": "See projects",
+    "contactMe": "Contact me"
+  },
+  "Navigation": {
+    "about": "About",
+    "skills": "Skills",
+    "experience": "Experience",
+    "education": "Education",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "Header": {
+    "primaryMenu": "Main menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode"
+  },
+  "Footer": {
+    "tagline": "Data Analyst | IT Professional | Aspiring AI Specialist",
+    "location": "Open to international opportunities",
+    "backToTop": "Back to top",
+    "rights": "All rights reserved."
+  },
+  "LanguageSwitcher": {
+    "label": "Select language",
+    "fr": "FR",
+    "en": "EN"
+  },
+  "Social": {
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "whatsappGn": "WhatsApp (Guinea)",
+    "whatsappCn": "WhatsApp (China)"
+  },
+  "Hero": {
+    "availability": "Open to international opportunities",
+    "greeting": "Hello, I'm",
+    "title": "Data Analyst | IT Professional | Aspiring AI Specialist",
+    "description": "Passionate about data and artificial intelligence, I turn complex information into clear decisions. With a degree in computer science, I build useful, measurable digital solutions wherever they can make an impact.",
+    "downloadCv": "Download my CV",
+    "viewProjects": "Explore my projects",
+    "photoAlt": "Professional portrait of Fodé Kaba Sylla",
+    "photoCaption": "Fodé Kaba Sylla — Data Analyst & IT Professional"
+  },
+  "About": {
+    "eyebrow": "About",
+    "title": "A background built around data",
+    "factsTitle": "At a glance"
+  },
+  "Skills": {
+    "eyebrow": "Skills",
+    "title": "What I can do",
+    "languagesTitle": "Languages"
+  },
+  "Experience": {
+    "eyebrow": "Experience",
+    "title": "My professional background",
+    "description": "Data collection and control, team supervision, customer relations and IT training.",
+    "timelineNote": "Experiences listed from most recent to oldest."
+  },
+  "Education": {
+    "eyebrow": "Education",
+    "title": "Education & continuous learning",
+    "degreesTitle": "Academic education",
+    "trainingsTitle": "Additional training & self-directed learning",
+    "statusNote": "Self-declared statuses: training in progress is not presented as completed, and no certification is claimed unless stated otherwise."
+  },
+  "Projects": {
+    "eyebrow": "Projects",
+    "title": "Projects & initiatives",
+    "description": "Data analysis, SaaS and web applications. Detailed write-ups, screenshots and links will be added once the information is confirmed.",
+    "filtersLabel": "Filter projects",
+    "filterAll": "All",
+    "filterData": "Data & analysis",
+    "filterSaas": "SaaS",
+    "filterWeb": "Web apps",
+    "detailsPending": "Project details to be completed.",
+    "empty": "No projects in this category.",
+    "statusNote": "Self-declared statuses: \"In progress\" and \"In development\" mean the work is ongoing. Descriptions, screenshots and links will be added once confirmed. No project is presented as launched."
+  },
+  "Contact": {
+    "eyebrow": "Contact",
+    "title": "Let's talk about your project",
+    "description": "A question, an opportunity or an idea? You can reach me directly.",
+    "directContact": "Direct contact",
+    "formTitle": "Message form",
+    "notice": "This form prepares your message and opens it in your email app. No message is sent from the site.",
+    "submit": "Validate my message",
+    "honeypotLabel": "Company (leave empty)",
+    "fields": {
+      "name": "Full name",
+      "email": "Email address",
+      "subject": "Subject",
+      "message": "Message"
+    },
+    "placeholders": {
+      "name": "Your name",
+      "email": "you@example.com",
+      "subject": "Subject of your message",
+      "message": "Describe your request in a few sentences..."
+    },
+    "errors": {
+      "summary": "Please correct the highlighted fields.",
+      "nameRequired": "Please enter your name (at least 2 characters).",
+      "emailInvalid": "Please enter a valid email address.",
+      "subjectRequired": "Please enter a subject (at least 3 characters).",
+      "messageRequired": "Your message must contain at least 10 characters.",
+      "tooFast": "Form submitted too quickly. Please try again after a few seconds."
+    },
+    "success": {
+      "title": "Message ready",
+      "body": "Your message is correctly filled in. Click below to open it in your email app: it is sent from your own mailbox.",
+      "openMail": "Open my email app",
+      "mailBody": "Hello Fodé,\n\nName: {name}\nEmail: {email}\nSubject: {subject}\n\n{message}\n\nKind regards,\n{name}"
+    }
+  }
+}

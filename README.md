@@ -3,9 +3,22 @@
 Portfolio bilingue (FR/EN) construit avec Next.js (App Router), TypeScript,
 Tailwind CSS, next-intl, Framer Motion et Lucide React.
 
+## Liens
+
+- Dépôt GitHub : https://github.com/fodekabasylla/portfolio
+- Site en production : https://portfolio-nine-ruddy-485k6twbuy.vercel.app
+- Version française : https://portfolio-nine-ruddy-485k6twbuy.vercel.app/fr
+- Version anglaise : https://portfolio-nine-ruddy-485k6twbuy.vercel.app/en
+
 ## État actuel
 
-**Étape 7 — SEO, accessibilité, page 404 et Analytics optionnel (en cours de validation).**
+**Étape 8 — GitHub et déploiement Vercel (terminée). Projet livré.**
+
+Le dépôt public `fodekabasylla/portfolio` est sur la branche `main`.
+Le projet Vercel `portfolio` est connecté à ce dépôt : chaque push sur `main`
+redéploie automatiquement la production. La protection d'authentification
+Vercel a été désactivée pour que le portfolio soit accessible à tous.
+Google Analytics reste désactivé (aucun identifiant fourni).
 
 L'étape 4 (À propos, Compétences, Expériences, Formation) est validée. Le site est
 disponible sur `/fr` et `/en`. Le thème sombre est appliqué par défaut ; le bouton
@@ -48,8 +61,9 @@ clavier global. Les animations sont réduites si le système demande
 
 Variables d'environnement à définir sur Vercel :
 
-- `NEXT_PUBLIC_SITE_URL` : URL publique du site (ex. `https://exemple.vercel.app`).
-  Sans valeur, l'URL Vercel automatique est utilisée, puis localhost en dev.
+- `NEXT_PUBLIC_SITE_URL` : URL publique du site. Définie sur Vercel (Production)
+  à `https://portfolio-nine-ruddy-485k6twbuy.vercel.app`. Sans valeur, l'URL
+  Vercel automatique est utilisée, puis localhost en dev.
 - `NEXT_PUBLIC_GA_ID` : identifiant Google Analytics. Tant qu'il est absent,
   aucun script Analytics n'est chargé.
 
@@ -107,7 +121,7 @@ public/
   icons/        Favicons et icônes
 ```
 
-## Étapes à venir
+## Étapes
 
 1. ✅ Analyse, architecture et installation des dépendances
 2. ✅ Design system, internationalisation et navigation
@@ -115,5 +129,5 @@ public/
 4. ✅ À propos, Compétences, Expériences, Formation
 5. ✅ Galerie de projets avec filtres
 6. ✅ Formulaire de contact et anti-spam (mailto pré-rempli)
-7. SEO, accessibilité, 404 et Analytics optionnel (ajustement en cours de validation)
-8. GitHub et déploiement Vercel
+7. ✅ SEO, accessibilité, 404 et Analytics optionnel (inactif sans ID)
+8. ✅ GitHub et déploiement Vercel

@@ -38,7 +38,9 @@ Les coordonnées réelles (email, téléphone, LinkedIn, GitHub, deux WhatsApp) 
 dans `src/data/site.ts`. L'objectif du CV est volontairement générique.
 
 Les sections À propos, Compétences, Expériences et Formation sont alimentées par
-`src/data/about.ts`, `skills.ts`, `experience.ts` et `education.ts`.
+`src/data/about.ts`, `skills.ts`, `experience.ts` et `education.ts`. Chaque
+compétence affiche une icône : logos Python et React, et icônes génériques pour
+les autres notions (aucune technologie non déclarée n'est suggérée).
 
 La galerie de projets est alimentée par `src/data/projects.ts`. Elle contient les
 8 projets communiqués par Fodé, avec 4 filtres (Tous, Data & analyse, SaaS,

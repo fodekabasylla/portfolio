@@ -1,12 +1,59 @@
-import {Check, Languages} from 'lucide-react';
+import type {ElementType} from 'react';
+import {
+  Brain,
+  CalendarCheck,
+  ChartColumn,
+  ChartColumnIncreasing,
+  ChartNoAxesCombined,
+  Check,
+  CodeXml,
+  FileChartColumn,
+  GraduationCap,
+  Handshake,
+  Languages,
+  MessageCircle,
+  Presentation,
+  ShieldCheck,
+  TrendingUp,
+  UserCog,
+  Users
+} from 'lucide-react';
 import {useTranslations} from 'next-intl';
+import {FaDatabase, FaFileExcel, FaMicrosoft} from 'react-icons/fa';
+import {SiPython, SiReact} from 'react-icons/si';
 import SectionHeading from '@/components/SectionHeading';
 import {languageSkills, skillGroups} from '@/data/skills';
 import type {Locale} from '@/i18n/routing';
 import {localized} from '@/lib/localized';
+import type {SkillIconName} from '@/types/content';
 
 type Props = {
   locale: Locale;
+};
+
+// Logos de marque pour Python/React, icônes génériques pour les notions.
+const skillIcons: Record<SkillIconName, ElementType> = {
+  python: SiPython,
+  react: SiReact,
+  sql: FaDatabase,
+  web: CodeXml,
+  office: FaMicrosoft,
+  dataAnalysis: ChartColumn,
+  dataScience: ChartNoAxesCombined,
+  powerBi: ChartColumnIncreasing,
+  excel: FaFileExcel,
+  statistics: TrendingUp,
+  ai: Brain,
+  supervision: UserCog,
+  team: Users,
+  planning: CalendarCheck,
+  quality: ShieldCheck,
+  reporting: FileChartColumn,
+  customer: MessageCircle,
+  communication: Presentation,
+  training: GraduationCap,
+  negotiation: Handshake,
+  teamwork: Users
 };
 
 export default function Skills({locale}: Props) {
@@ -27,21 +74,26 @@ export default function Skills({locale}: Props) {
                 {localized(group.title, locale)}
               </h3>
               <ul className="mt-5 space-y-3">
-                {group.skills.map((skill) => (
-                  <li key={skill.name.fr} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
-                      <Check aria-hidden="true" size={13} />
-                    </span>
-                    <div className="min-w-0">
-                      <span className="text-sm text-muted">{localized(skill.name, locale)}</span>
-                      {skill.level && (
-                        <span className="ml-2 rounded-full bg-brand-soft px-2 py-0.5 text-xs font-medium text-brand">
-                          {skill.level}
+                {group.skills.map((skill) => {
+                  const Icon = skill.icon ? skillIcons[skill.icon] : Check;
+                  return (
+                    <li key={skill.name.fr} className="flex items-start gap-3">
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
+                        <Icon aria-hidden="true" size={14} />
+                      </span>
+                      <div className="min-w-0">
+                        <span className="text-sm text-muted">
+                          {localized(skill.name, locale)}
                         </span>
-                      )}
-                    </div>
-                  </li>
-                ))}
+                        {skill.level && (
+                          <span className="ml-2 rounded-full bg-brand-soft px-2 py-0.5 text-xs font-medium text-brand">
+                            {skill.level}
+                          </span>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}

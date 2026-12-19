@@ -3,6 +3,7 @@ import type {LanguageSkill, SkillGroup} from '@/types/content';
 // Liste actualisée des compétences fournie par Fodé.
 // Les niveaux restent vides : seuls les niveaux déclarés sont affichés,
 // et ils sont enregistrés dans education.ts (Python, Excel, Mandarin).
+// Les icônes sont décoratives : elles ne changent pas le contenu déclaré.
 export const skillGroups: SkillGroup[] = [
   {
     title: {
@@ -10,14 +11,19 @@ export const skillGroups: SkillGroup[] = [
       en: 'Computer science & programming'
     },
     skills: [
-      {name: {fr: 'Python', en: 'Python'}, level: ''},
-      {name: {fr: 'React', en: 'React'}, level: ''},
-      {name: {fr: 'SQL', en: 'SQL'}, level: ''},
+      {name: {fr: 'Python', en: 'Python'}, level: '', icon: 'python'},
+      {name: {fr: 'React', en: 'React'}, level: '', icon: 'react'},
+      {name: {fr: 'SQL', en: 'SQL'}, level: '', icon: 'sql'},
       {
         name: {fr: 'Développement Web', en: 'Web development'},
-        level: ''
+        level: '',
+        icon: 'web'
       },
-      {name: {fr: 'Microsoft Office', en: 'Microsoft Office'}, level: ''}
+      {
+        name: {fr: 'Microsoft Office', en: 'Microsoft Office'},
+        level: '',
+        icon: 'office'
+      }
     ]
   },
   {
@@ -26,32 +32,84 @@ export const skillGroups: SkillGroup[] = [
       en: 'Data & artificial intelligence'
     },
     skills: [
-      {name: {fr: 'Data Analysis', en: 'Data analysis'}, level: ''},
-      {name: {fr: 'Data Science', en: 'Data science'}, level: ''},
-      {name: {fr: 'Power BI', en: 'Power BI'}, level: ''},
-      {name: {fr: 'Excel', en: 'Excel'}, level: ''},
-      {name: {fr: 'Statistiques', en: 'Statistics'}, level: ''},
-      {name: {fr: 'IA', en: 'AI'}, level: ''}
+      {
+        name: {fr: 'Data Analysis', en: 'Data analysis'},
+        level: '',
+        icon: 'dataAnalysis'
+      },
+      {
+        name: {fr: 'Data Science', en: 'Data science'},
+        level: '',
+        icon: 'dataScience'
+      },
+      {name: {fr: 'Power BI', en: 'Power BI'}, level: '', icon: 'powerBi'},
+      {name: {fr: 'Excel', en: 'Excel'}, level: '', icon: 'excel'},
+      {
+        name: {fr: 'Statistiques', en: 'Statistics'},
+        level: '',
+        icon: 'statistics'
+      },
+      {name: {fr: 'IA', en: 'AI'}, level: '', icon: 'ai'}
     ]
   },
   {
     title: {fr: 'Management et organisation', en: 'Management & organization'},
     skills: [
-      {name: {fr: 'Supervision', en: 'Supervision'}, level: ''},
-      {name: {fr: 'Gestion d’équipe', en: 'Team management'}, level: ''},
-      {name: {fr: 'Planification', en: 'Planning'}, level: ''},
-      {name: {fr: 'Contrôle qualité', en: 'Quality control'}, level: ''},
-      {name: {fr: 'Reporting', en: 'Reporting'}, level: ''}
+      {
+        name: {fr: 'Supervision', en: 'Supervision'},
+        level: '',
+        icon: 'supervision'
+      },
+      {
+        name: {fr: 'Gestion d’équipe', en: 'Team management'},
+        level: '',
+        icon: 'team'
+      },
+      {
+        name: {fr: 'Planification', en: 'Planning'},
+        level: '',
+        icon: 'planning'
+      },
+      {
+        name: {fr: 'Contrôle qualité', en: 'Quality control'},
+        level: '',
+        icon: 'quality'
+      },
+      {
+        name: {fr: 'Reporting', en: 'Reporting'},
+        level: '',
+        icon: 'reporting'
+      }
     ]
   },
   {
     title: {fr: 'Communication et pédagogie', en: 'Communication & teaching'},
     skills: [
-      {name: {fr: 'Relation clientèle', en: 'Customer relations'}, level: ''},
-      {name: {fr: 'Communication', en: 'Communication'}, level: ''},
-      {name: {fr: 'Formation', en: 'Training'}, level: ''},
-      {name: {fr: 'Négociation', en: 'Negotiation'}, level: ''},
-      {name: {fr: 'Travail en équipe', en: 'Teamwork'}, level: ''}
+      {
+        name: {fr: 'Relation clientèle', en: 'Customer relations'},
+        level: '',
+        icon: 'customer'
+      },
+      {
+        name: {fr: 'Communication', en: 'Communication'},
+        level: '',
+        icon: 'communication'
+      },
+      {
+        name: {fr: 'Formation', en: 'Training'},
+        level: '',
+        icon: 'training'
+      },
+      {
+        name: {fr: 'Négociation', en: 'Negotiation'},
+        level: '',
+        icon: 'negotiation'
+      },
+      {
+        name: {fr: 'Travail en équipe', en: 'Teamwork'},
+        level: '',
+        icon: 'teamwork'
+      }
     ]
   }
 ];

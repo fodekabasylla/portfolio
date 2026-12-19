@@ -1,53 +1,104 @@
 'use client';
 
-import {Moon, Sun} from 'lucide-react';
+import {Monitor, Moon, Sun} from 'lucide-react';
 import {useTranslations} from 'next-intl';
-import {useSyncExternalStore} from 'react';
+import {useEffect, useSyncExternalStore} from 'react';
 
-type Theme = 'dark' | 'light';
+type ThemePreference = 'light' | 'dark' | 'system';
 
 const THEME_EVENT = 'portfolio-theme-change';
+const STORAGE_KEY = 'portfolio-theme';
 
 function subscribe(callback: () => void) {
   document.addEventListener(THEME_EVENT, callback);
-  return () => document.removeEventListener(THEME_EVENT, callback);
+  window.addEventListener('storage', callback);
+  return () => {
+    document.removeEventListener(THEME_EVENT, callback);
+    window.removeEventListener('storage', callback);
+  };
 }
 
-function getSnapshot(): Theme {
-  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+function getPreference(): ThemePreference {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    return saved === 'light' || saved === 'system' ? saved : 'dark';
+  } catch {
+    return 'dark';
+  }
 }
 
-function getServerSnapshot(): Theme {
+function getSnapshot(): ThemePreference {
+  return getPreference();
+}
+
+function getServerSnapshot(): ThemePreference {
   // Le HTML servi est toujours en mode sombre (voir src/app/[locale]/layout.tsx).
   return 'dark';
 }
 
+function applyTheme(preference: ThemePreference) {
+  const systemIsDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark =
+    preference === 'dark' || (preference === 'system' && systemIsDark);
+  document.documentElement.classList.toggle('dark', isDark);
+}
+
+const options = [
+  {value: 'light', icon: Sun, key: 'themeLight'},
+  {value: 'dark', icon: Moon, key: 'themeDark'},
+  {value: 'system', icon: Monitor, key: 'themeSystem'}
+] as const;
+
 export default function ThemeToggle() {
   const t = useTranslations('Header');
-  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const preference = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  function toggleTheme() {
-    const nextTheme: Theme = theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.classList.toggle('dark', nextTheme === 'dark');
-    window.localStorage.setItem('portfolio-theme', nextTheme);
+  // En mode « Système », suit les changements du réglage de l'appareil.
+  useEffect(() => {
+    if (preference !== 'system') return;
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = () => {
+      applyTheme('system');
+      document.dispatchEvent(new Event(THEME_EVENT));
+    };
+    onChange();
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+  }, [preference]);
+
+  function selectTheme(nextTheme: ThemePreference) {
+    applyTheme(nextTheme);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, nextTheme);
+    } catch {
+      // Navigation privée : le choix reste valable pour cette page.
+    }
     document.dispatchEvent(new Event(THEME_EVENT));
   }
 
-  const label = theme === 'dark' ? t('switchToLight') : t('switchToDark');
-
   return (
-    <button
-      type="button"
-      onClick={toggleTheme}
-      aria-label={label}
-      title={label}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-soft bg-surface text-foreground/80 transition-colors hover:border-brand hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+    <div
+      role="group"
+      aria-label={t('themeLabel')}
+      className="inline-flex items-center rounded-lg border border-border-soft bg-surface p-0.5"
     >
-      {theme === 'dark' ? (
-        <Sun aria-hidden="true" size={17} />
-      ) : (
-        <Moon aria-hidden="true" size={17} />
-      )}
-    </button>
+      {options.map(({value, icon: Icon, key}) => (
+        <button
+          key={value}
+          type="button"
+          onClick={() => selectTheme(value)}
+          aria-pressed={preference === value}
+          aria-label={t(key)}
+          title={t(key)}
+          className={`inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+            preference === value
+              ? 'bg-brand text-white'
+              : 'text-muted hover:text-brand'
+          }`}
+        >
+          <Icon aria-hidden="true" size={15} />
+        </button>
+      ))}
+    </div>
   );
 }

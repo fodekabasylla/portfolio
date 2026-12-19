@@ -80,11 +80,12 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
 const themeScript = `
 try {
   var saved = window.localStorage.getItem('portfolio-theme');
-  if (saved === 'light') {
-    document.documentElement.classList.remove('dark');
-  } else {
-    document.documentElement.classList.add('dark');
-  }
+  var isDark = saved === 'light'
+    ? false
+    : saved === 'system'
+      ? window.matchMedia('(prefers-color-scheme: dark)').matches
+      : true;
+  document.documentElement.classList.toggle('dark', isDark);
 } catch (error) {}
 `;
 

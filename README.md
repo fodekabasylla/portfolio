@@ -21,9 +21,11 @@ Vercel a été désactivée pour que le portfolio soit accessible à tous.
 Google Analytics reste désactivé (aucun identifiant fourni).
 
 L'étape 4 (À propos, Compétences, Expériences, Formation) est validée. Le site est
-disponible sur `/fr` et `/en`. Le thème sombre est appliqué par défaut ; le bouton
-en haut à droite permet de basculer en mode clair (choix mémorisé dans
-`localStorage`). Le sélecteur FR/EN conserve l'ancre courante.
+disponible sur `/fr` et `/en`. Le sélecteur d'apparence en haut à droite propose
+trois modes : clair, sombre (par défaut) et système (suit le réglage de
+l'appareil, y compris ses changements en direct). Le choix est mémorisé dans
+`localStorage` et appliqué avant l'hydratation pour éviter tout flash. Le
+sélecteur FR/EN conserve l'ancre courante.
 
 La section Hero affiche la photo de profil, le titre, les boutons CV et projets.
 

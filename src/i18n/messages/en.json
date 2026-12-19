@@ -27,8 +27,10 @@
     "primaryMenu": "Main menu",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "switchToLight": "Switch to light mode",
-    "switchToDark": "Switch to dark mode"
+    "themeLabel": "Site appearance",
+    "themeLight": "Light mode",
+    "themeDark": "Dark mode",
+    "themeSystem": "System mode (follows device)"
   },
   "Footer": {
     "tagline": "Data Analyst | IT Professional | Aspiring AI Specialist",

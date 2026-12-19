@@ -11,13 +11,17 @@ export type Project = {
   filter: ProjectCategory;
   status: LocalizedText;
   statusKey: ProjectStatus;
-  // Aucun lien, capture d'écran ni description n'a été fourni pour l'instant.
-  // Ajoute ici `href`, `image` ou `description` quand tu les auras validés.
+  // Présents seulement quand l'information a été vérifiée dans les fichiers
+  // du projet ou fournie par Fodé. Aucun lien ni capture n'est inventé.
+  description?: LocalizedText;
+  stack?: LocalizedText;
+  href?: string;
 };
 
-// Les 8 projets sont ceux communiqués par Fodé. Le troisième champ de sa liste
-// a été repris comme statut. Pour les 6 projets notés seulement « Projet »,
-// Fodé a précisé « en cours » : ils affichent donc « En cours / In progress ».
+// Les 8 projets initialement communiqués par Fodé sont conservés.
+// Cinq d'entre eux sont maintenant documentés à partir de leur dépôt local,
+// et WhatsAuto est ajouté : les descriptions et technologies proviennent
+// uniquement des README/package.json/requirements.txt trouvés sur le Bureau.
 export const projects: Project[] = [
   {
     name: {
@@ -44,7 +48,30 @@ export const projects: Project[] = [
     category: {fr: 'Micro-SaaS', en: 'Micro-SaaS'},
     filter: 'saas',
     status: {fr: 'En cours', en: 'In progress'},
-    statusKey: 'ongoing'
+    statusKey: 'ongoing',
+    description: {
+      fr: "Gestion de stock et de commerce multi-entreprises : mouvements de stock, achats et ventes, factures et états, avec synchronisation hors ligne.",
+      en: 'Inventory and commerce management for multiple companies: stock movements, purchases and sales, invoices and reports, with offline sync.'
+    },
+    stack: {
+      fr: 'React, Vite, Tailwind, Django REST Framework, PostgreSQL',
+      en: 'React, Vite, Tailwind, Django REST Framework, PostgreSQL'
+    }
+  },
+  {
+    name: {fr: 'WhatsAuto', en: 'WhatsAuto'},
+    category: {fr: 'Micro-SaaS', en: 'Micro-SaaS'},
+    filter: 'saas',
+    status: {fr: 'En cours', en: 'In progress'},
+    statusKey: 'ongoing',
+    description: {
+      fr: "Automatisation WhatsApp pour petites entreprises : boîte de réception partagée, réponses automatiques par mots-clés, mini-CRM et abonnements.",
+      en: 'WhatsApp automation for small businesses: shared inbox, keyword auto-replies, mini-CRM and subscriptions.'
+    },
+    stack: {
+      fr: 'React, Django, Celery, Redis, PostgreSQL, API WhatsApp Cloud',
+      en: 'React, Django, Celery, Redis, PostgreSQL, WhatsApp Cloud API'
+    }
   },
   {
     name: {fr: 'LeadFlow', en: 'LeadFlow'},
@@ -58,27 +85,61 @@ export const projects: Project[] = [
     category: {fr: 'EdTech', en: 'EdTech'},
     filter: 'web',
     status: {fr: 'En cours', en: 'In progress'},
-    statusKey: 'ongoing'
+    statusKey: 'ongoing',
+    description: {
+      fr: "Gestion financière scolaire multi-établissements : élèves, inscriptions, frais, factures, paiements, bourses et reçus PDF.",
+      en: 'Multi-school financial management: students, enrolments, fees, invoices, payments, scholarships and PDF receipts.'
+    },
+    stack: {
+      fr: 'React, Django REST Framework, PostgreSQL, openpyxl',
+      en: 'React, Django REST Framework, PostgreSQL, openpyxl'
+    }
   },
   {
     name: {fr: 'TeamClock', en: 'TeamClock'},
     category: {fr: 'SaaS', en: 'SaaS'},
     filter: 'saas',
     status: {fr: 'En cours', en: 'In progress'},
-    statusKey: 'ongoing'
+    statusKey: 'ongoing',
+    description: {
+      fr: "Suivi des présences et des horaires : pointages, comparaison aux plannings, heures supplémentaires, congés, borne et exports PDF/Excel.",
+      en: 'Attendance and time tracking: punches, shift comparisons, overtime, leave, kiosk and PDF/Excel exports.'
+    },
+    stack: {
+      fr: 'React, TypeScript, Django, Redis, PostgreSQL, Dexie',
+      en: 'React, TypeScript, Django, Redis, PostgreSQL, Dexie'
+    }
   },
   {
     name: {fr: 'Kuma', en: 'Kuma'},
     category: {fr: 'Réseau social', en: 'Social network'},
     filter: 'web',
     status: {fr: 'En cours', en: 'In progress'},
-    statusKey: 'ongoing'
+    statusKey: 'ongoing',
+    description: {
+      fr: "Réseau social mobile-first autour de la langue malinké : fil, stories, snaps, groupes, événements et sons, avec modération.",
+      en: 'Mobile-first social app built around the Malinke language: feed, stories, snaps, groups, events and sounds, with moderation.'
+    },
+    stack: {
+      fr: 'Next.js, Supabase, TypeScript, Capacitor',
+      en: 'Next.js, Supabase, TypeScript, Capacitor'
+    },
+    href: 'https://kuma-rosy.vercel.app'
   },
   {
     name: {fr: 'Sigui', en: 'Sigui'},
     category: {fr: 'Streaming musical', en: 'Music streaming'},
     filter: 'web',
     status: {fr: 'En cours', en: 'In progress'},
-    statusKey: 'ongoing'
+    statusKey: 'ongoing',
+    description: {
+      fr: "Plateforme de découverte et de streaming musical africain : lecteur persistant, playlists, portail artiste et catalogue Creative Commons.",
+      en: 'African music discovery and streaming platform: persistent player, playlists, artist portal and Creative Commons catalogue.'
+    },
+    stack: {
+      fr: 'Next.js, Supabase, Zustand, TypeScript',
+      en: 'Next.js, Supabase, Zustand, TypeScript'
+    },
+    href: 'https://sigui.vercel.app'
   }
 ];

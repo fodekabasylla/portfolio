@@ -86,13 +86,15 @@
   "Projects": {
     "eyebrow": "Projets",
     "title": "Projets & initiatives",
-    "description": "Data analyse, SaaS et applications web. Les descriptions détaillées, captures d'écran et liens seront ajoutés après validation des informations.",
+    "description": "Data analyse, SaaS et applications web. Certains projets sont documentés à partir de leurs fichiers ; les captures et les autres liens seront ajoutés après validation.",
     "filtersLabel": "Filtrer les projets",
     "filterAll": "Tous",
     "filterData": "Data & analyse",
     "filterSaas": "SaaS",
     "filterWeb": "Applications web",
     "detailsPending": "Détails du projet à compléter.",
+    "stackLabel": "Technologies",
+    "visitProject": "Voir le projet",
     "empty": "Aucun projet dans cette catégorie.",
     "statusNote": "Statuts déclarés : « En cours » et « En développement » désignent un travail en cours. Les descriptions, captures et liens seront ajoutés après validation. Aucun projet n'est présenté comme mis en ligne."
   },

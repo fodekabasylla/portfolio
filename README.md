@@ -44,10 +44,14 @@ Les sections À propos, Compétences, Expériences et Formation sont alimentées
 compétence affiche une icône : logos Python et React, et icônes génériques pour
 les autres notions (aucune technologie non déclarée n'est suggérée).
 
-La galerie de projets est alimentée par `src/data/projects.ts`. Elle contient les
-8 projets communiqués par Fodé, avec 4 filtres (Tous, Data & analyse, SaaS,
-Applications web). Les fiches affichent le nom, la catégorie et le statut
-déclaré. Aucun lien, capture d'écran ni description n'a été inventé.
+La galerie de projets est alimentée par `src/data/projects.ts`. Elle contient
+les 8 projets communiqués par Fodé auxquels s'ajoute WhatsAuto, avec 4 filtres
+(Tous, Data & analyse, SaaS, Applications web). Les fiches affichent le nom, la
+catégorie et le statut déclaré. Six projets (StockPilot, WhatsAuto, SchoolPay,
+TeamClock, Kuma, Sigui) ont une description et une liste de technologies prises
+dans leurs README, `package.json` et `requirements.txt` sur le Bureau. Les liens
+publics vérifiés sont ceux de Kuma et Sigui ; les dépôt GitHub privés et les URL
+tunnel temporaires ne sont pas publiés. Aucune capture d'écran n'a été inventée.
 
 La section Contact (`src/sections/Contact.tsx`) affiche les coordonnées réelles
 et un formulaire traduit FR/EN avec validation côté navigateur (nom, email,
@@ -90,11 +94,11 @@ mettre à jour `NEXT_PUBLIC_SITE_URL`.
   email du visiteur). Aucun envoi serveur. Si tu veux un envoi direct depuis le
   site plus tard, il faudra ajouter un service (Formspree/Resend) ou une route
   API avec validation et anti-spam côté serveur.
-- **Détails des projets** : les 6 projets notés « Projet » (StockPilot,
-  LeadFlow, SchoolPay, TeamClock, Kuma, Sigui) affichent « En cours / In
-  progress », comme précisé par Fodé. Ajoute dans `src/data/projects.ts` les
-  champs `description`, `href` et `image` une fois validés. Aucun projet
-  n'est présenté comme mis en ligne.
+- **Détails des projets** : StockPilot, SchoolPay, TeamClock, Kuma et Sigui sont
+  documentés, ainsi que WhatsAuto. LeadFlow reste sans description (aucun dossier
+  trouvé). Les captures et les liens des dépôts privés restent à fournir. Les
+  statuts « En cours / In progress » sont ceux déclarés par Fodé ; seuls Kuma et
+  Sigui affichent un lien public vérifié.
 
 Technologies installées : Next.js 16.5.3, React 19.3.1, TypeScript 5.9.3,
 Tailwind CSS 4.3.5, next-intl 4.17.4, Framer Motion 15.0.3, Lucide React 1.94.0,

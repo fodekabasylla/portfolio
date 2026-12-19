@@ -1,7 +1,7 @@
 'use client';
 
 import {motion, useReducedMotion} from 'framer-motion';
-import {BarChart3, Boxes, Globe, Sparkles} from 'lucide-react';
+import {BarChart3, Boxes, ExternalLink, Globe, Sparkles} from 'lucide-react';
 import {useTranslations} from 'next-intl';
 import {useState} from 'react';
 import SectionHeading from '@/components/SectionHeading';
@@ -147,9 +147,36 @@ export default function Projects({locale}: Props) {
                       {localized(project.name, locale)}
                     </h3>
 
-                    <p className="mt-3 text-xs text-muted">
-                      {t('detailsPending')}
-                    </p>
+                    {project.description ? (
+                      <p className="mt-3 text-xs leading-relaxed text-muted">
+                        {localized(project.description, locale)}
+                      </p>
+                    ) : (
+                      <p className="mt-3 text-xs text-muted">
+                        {t('detailsPending')}
+                      </p>
+                    )}
+
+                    {project.stack && (
+                      <p className="mt-3 text-[11px] leading-relaxed text-muted">
+                        <span className="font-semibold text-foreground/80">
+                          {t('stackLabel')} :{' '}
+                        </span>
+                        {localized(project.stack, locale)}
+                      </p>
+                    )}
+
+                    {project.href && (
+                      <a
+                        href={project.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 inline-flex items-center gap-1.5 self-start rounded-lg border border-border-soft px-3 py-2 text-xs font-semibold text-brand transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                      >
+                        <ExternalLink aria-hidden="true" size={13} />
+                        {t('visitProject')}
+                      </a>
+                    )}
                   </div>
                 </motion.article>
               );

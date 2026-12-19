@@ -101,7 +101,10 @@
     "directContact": "Direct contact",
     "formTitle": "Message form",
     "notice": "This form prepares your message and opens it in your email app. No message is sent from the site.",
+    "noticeDirect": "Your message is sent directly to Fodé via Formspree.",
     "submit": "Validate my message",
+    "submitDirect": "Send my message",
+    "sending": "Sending...",
     "honeypotLabel": "Company (leave empty)",
     "fields": {
       "name": "Full name",
@@ -121,13 +124,18 @@
       "emailInvalid": "Please enter a valid email address.",
       "subjectRequired": "Please enter a subject (at least 3 characters).",
       "messageRequired": "Your message must contain at least 10 characters.",
-      "tooFast": "Form submitted too quickly. Please try again after a few seconds."
+      "tooFast": "Form submitted too quickly. Please try again after a few seconds.",
+      "sendFailed": "Sending failed. Please try again or contact me directly."
     },
     "success": {
       "title": "Message ready",
       "body": "Your message is correctly filled in. Click below to open it in your email app: it is sent from your own mailbox.",
       "openMail": "Open my email app",
-      "mailBody": "Hello Fodé,\n\nName: {name}\nEmail: {email}\nSubject: {subject}\n\n{message}\n\nKind regards,\n{name}"
+      "mailBody": "Hello Fodé,\n\nName: {name}\nEmail: {email}\nSubject: {subject}\n\n{message}\n\nKind regards,\n{name}",
+      "sent": {
+        "title": "Message sent",
+        "body": "Thank you, your message has been sent. I will reply as soon as possible."
+      }
     }
   }
 }

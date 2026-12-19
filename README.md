@@ -50,13 +50,10 @@ déclaré. Aucun lien, capture d'écran ni description n'a été inventé.
 La section Contact (`src/sections/Contact.tsx`) affiche les coordonnées réelles
 et un formulaire traduit FR/EN avec validation côté navigateur (nom, email,
 sujet, message) et deux mesures anti-spam locales : un champ honeypot invisible
-et un délai minimal de 2 secondes. Deux modes sont prévus :
-
-- avec `NEXT_PUBLIC_FORMSPREE_ENDPOINT` : envoi direct via Formspree, avec
-  `_replyto` (réponse à l'expéditeur) et `_gotcha` (honeypot) ; confirmation
-  « Message envoyé » ou message d'erreur ;
-- sans cette variable : lien `mailto:` pré-rempli, comme précédemment. Aucun
-  message n'est alors envoyé depuis le site.
+et un délai minimal de 2 secondes. Après validation, un lien `mailto:` pré-rempli
+ouvre l'application email du visiteur. **Aucun message n'est envoyé depuis le
+site** : l'envoi se fait depuis la boîte mail du visiteur, et l'interface le dit
+explicitement.
 
 L'étape 7 ajoute les métadonnées Open Graph/Twitter, les liens `hreflang`, les
 directives `robots`, un `sitemap.xml`, un `robots.txt`, un JSON-LD `Person`, un
@@ -69,9 +66,6 @@ Variables d'environnement à définir sur Vercel :
 - `NEXT_PUBLIC_SITE_URL` : URL publique du site. Définie sur Vercel (Production)
   à `https://portfolio-nine-ruddy-485k6twbuy.vercel.app`. Sans valeur, l'URL
   Vercel automatique est utilisée, puis localhost en dev.
-- `NEXT_PUBLIC_FORMSPREE_ENDPOINT` : URL du formulaire Formspree, de la forme
-  `https://formspree.io/f/VOTRE_ID`. À créer sur https://formspree.io. Tant
-  qu'elle est absente, le formulaire reste en mode `mailto:`.
 - `NEXT_PUBLIC_GA_ID` : identifiant Google Analytics. Tant qu'il est absent,
   aucun script Analytics n'est chargé.
 
@@ -90,9 +84,10 @@ mettre à jour `NEXT_PUBLIC_SITE_URL`.
 - **Niveaux de compétences** : seuls les niveaux déclarés sont affichés
   (Python, Excel, Mandarin) dans `src/data/education.ts`. Tous les autres
   champs `level` restent vides.
-- **Endpoint Formspree** : le code est prêt, mais l'URL
-  `https://formspree.io/f/VOTRE_ID` n'est pas encore fournie. Tant qu'elle est
-  absente, le formulaire reste en mode `mailto:` et n'envoie rien depuis le site.
+- **Méthode d'envoi du formulaire** : `mailto:` pré-rempli (ouvre l'application
+  email du visiteur). Aucun envoi serveur. Si tu veux un envoi direct depuis le
+  site plus tard, il faudra ajouter un service (Formspree/Resend) ou une route
+  API avec validation et anti-spam côté serveur.
 - **Détails des projets** : les 6 projets notés « Projet » (StockPilot,
   LeadFlow, SchoolPay, TeamClock, Kuma, Sigui) affichent « En cours / In
   progress », comme précisé par Fodé. Ajoute dans `src/data/projects.ts` les

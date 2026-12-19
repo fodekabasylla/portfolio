@@ -24,11 +24,7 @@ type Props = {
 type Field = 'name' | 'email' | 'subject' | 'message';
 type FormValues = Record<Field, string>;
 type Errors = Partial<Record<Field | 'form', string>>;
-type SubmitState = 'idle' | 'invalid' | 'validated' | 'sending' | 'sent' | 'error';
-
-// Endpoint Formspree fourni par Fodé. Tant qu'il est absent, le formulaire
-// garde le fonctionnement mailto validé précédemment.
-const formspreeEndpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT?.trim();
+type SubmitState = 'idle' | 'invalid' | 'validated';
 
 const emptyValues: FormValues = {
   name: '',
@@ -68,7 +64,7 @@ export default function Contact({locale}: Props) {
     };
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const nextErrors: Errors = {};
@@ -104,40 +100,8 @@ export default function Contact({locale}: Props) {
     }
 
     setErrors({});
-
-    if (!formspreeEndpoint) {
-      setSubmitState('validated');
-      return;
-    }
-
-    setSubmitState('sending');
-    try {
-      const payload = new FormData();
-      payload.append('name', values.name.trim());
-      payload.append('email', values.email.trim());
-      payload.append('_replyto', values.email.trim());
-      payload.append('subject', values.subject.trim());
-      payload.append('message', values.message.trim());
-      // Champ piège également transmis à Formspree (_gotcha).
-      payload.append('_gotcha', honeypot);
-
-      const response = await fetch(formspreeEndpoint, {
-        method: 'POST',
-        body: payload,
-        headers: {Accept: 'application/json'}
-      });
-
-      if (!response.ok) {
-        throw new Error('Formspree request failed');
-      }
-
-      setValues(emptyValues);
-      setHoneypot('');
-      setSubmitState('sent');
-    } catch {
-      setErrors({form: t('errors.sendFailed')});
-      setSubmitState('error');
-    }
+    setSubmitState('validated');
+    // Aucun envoi réel : la méthode d'envoi n'est pas encore choisie.
   }
 
   const inputClass = (hasError: boolean) =>
@@ -221,24 +185,7 @@ export default function Contact({locale}: Props) {
 
           <div className="rounded-2xl border border-border-soft bg-surface p-6">
             <h3 className="text-base font-semibold">{t('formTitle')}</h3>
-            <p className="mt-2 text-xs leading-relaxed text-muted">
-              {t(formspreeEndpoint ? 'noticeDirect' : 'notice')}
-            </p>
-
-            {submitState === 'sent' && (
-              <div
-                role="status"
-                className="mt-5 rounded-xl border border-brand/30 bg-brand-soft p-4"
-              >
-                <p className="flex items-start gap-2 text-sm font-medium text-brand">
-                  <CheckCircle2 aria-hidden="true" size={17} className="mt-0.5 shrink-0" />
-                  {t('success.sent.title')}
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-muted">
-                  {t('success.sent.body')}
-                </p>
-              </div>
-            )}
+            <p className="mt-2 text-xs leading-relaxed text-muted">{t('notice')}</p>
 
             {submitState === 'validated' && (
               <div
@@ -264,7 +211,7 @@ export default function Contact({locale}: Props) {
               </div>
             )}
 
-            {(submitState === 'invalid' || submitState === 'error') && (
+            {submitState === 'invalid' && (
               <p
                 role="alert"
                 className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-600 dark:text-red-400"
@@ -391,13 +338,10 @@ export default function Contact({locale}: Props) {
 
               <button
                 type="submit"
-                disabled={submitState === 'sending'}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-brand-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-brand-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:w-auto"
               >
                 <Send aria-hidden="true" size={16} />
-                {submitState === 'sending'
-                  ? t('sending')
-                  : t(formspreeEndpoint ? 'submitDirect' : 'submit')}
+                {t('submit')}
               </button>
             </form>
           </div>

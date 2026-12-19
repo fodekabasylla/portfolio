@@ -1,17 +1,10 @@
 'use client';
 
-import {
-  AtSign,
-  CheckCircle2,
-  Globe,
-  Link2,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-  Send
-} from 'lucide-react';
+import {CheckCircle2, Mail, MapPin, Phone, Send} from 'lucide-react';
 import {useTranslations} from 'next-intl';
+import type {IconType} from 'react-icons';
+import {FaLinkedin} from 'react-icons/fa';
+import {SiGmail, SiGithub, SiWhatsapp} from 'react-icons/si';
 import {
   useEffect,
   useRef,
@@ -44,12 +37,12 @@ const emptyValues: FormValues = {
 const MIN_DELAY_MS = 2000;
 
 const socialIcons = {
-  email: AtSign,
-  linkedin: Globe,
-  github: Link2,
-  whatsappGn: MessageCircle,
-  whatsappCn: MessageCircle
-} satisfies Record<SocialLabel, typeof AtSign>;
+  email: SiGmail,
+  linkedin: FaLinkedin,
+  github: SiGithub,
+  whatsappGn: SiWhatsapp,
+  whatsappCn: SiWhatsapp
+} satisfies Record<SocialLabel, IconType>;
 
 export default function Contact({locale}: Props) {
   const t = useTranslations('Contact');
@@ -149,7 +142,7 @@ export default function Contact({locale}: Props) {
                 href={`mailto:${siteConfig.email}`}
                 className="flex items-center gap-3 rounded-lg text-sm text-muted transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
-                <AtSign aria-hidden="true" size={17} className="shrink-0 text-brand" />
+                <SiGmail aria-hidden="true" size={17} className="shrink-0 text-brand" />
                 <span className="break-all">{siteConfig.email}</span>
               </a>
 

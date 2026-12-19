@@ -114,7 +114,9 @@ vercel domains verify www.syllafodekaba.com
   n'est présenté comme mis en ligne.
 
 Technologies installées : Next.js 16.5.3, React 19.3.1, TypeScript 5.9.3,
-Tailwind CSS 4.3.5, next-intl 4.17.4, Framer Motion 15.0.3, Lucide React 1.94.0.
+Tailwind CSS 4.3.5, next-intl 4.17.4, Framer Motion 15.0.3, Lucide React 1.94.0,
+React Icons 5.7.0 (logos Gmail, WhatsApp, LinkedIn et GitHub dans le contact et
+le pied de page).
 
 ## Commandes utiles (PowerShell, depuis ce dossier)
 

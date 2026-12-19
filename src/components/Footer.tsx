@@ -1,14 +1,17 @@
-import {ArrowUp, AtSign, Globe, Link2, MessageCircle} from 'lucide-react';
+import {ArrowUp} from 'lucide-react';
 import {useTranslations} from 'next-intl';
+import type {IconType} from 'react-icons';
+import {FaLinkedin} from 'react-icons/fa';
+import {SiGmail, SiGithub, SiWhatsapp} from 'react-icons/si';
 import {siteConfig, type SocialLabel} from '@/data/site';
 
 const socialIcons = {
-  email: AtSign,
-  linkedin: Globe,
-  github: Link2,
-  whatsappGn: MessageCircle,
-  whatsappCn: MessageCircle
-} satisfies Record<SocialLabel, typeof AtSign>;
+  email: SiGmail,
+  linkedin: FaLinkedin,
+  github: SiGithub,
+  whatsappGn: SiWhatsapp,
+  whatsappCn: SiWhatsapp
+} satisfies Record<SocialLabel, IconType>;
 
 export default function Footer() {
   const t = useTranslations('Footer');
@@ -29,7 +32,7 @@ export default function Footer() {
             href={`mailto:${siteConfig.email}`}
             className="inline-flex items-center gap-1.5 rounded-md text-sm text-muted transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
-            <AtSign aria-hidden="true" size={15} />
+            <SiGmail aria-hidden="true" size={15} />
             {tSocial('email')}
           </a>
 

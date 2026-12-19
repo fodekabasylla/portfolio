@@ -16,6 +16,9 @@ export type Project = {
   description?: LocalizedText;
   stack?: LocalizedText;
   href?: string;
+  // Image réelle fournie par le projet ou capture prise sur son site public.
+  image?: string;
+  imageAlt?: LocalizedText;
 };
 
 // Les 8 projets initialement communiqués par Fodé sont conservés.
@@ -56,6 +59,11 @@ export const projects: Project[] = [
     stack: {
       fr: 'React, Vite, Tailwind, Django REST Framework, PostgreSQL',
       en: 'React, Vite, Tailwind, Django REST Framework, PostgreSQL'
+    },
+    image: '/images/projects/stockpilot.png',
+    imageAlt: {
+      fr: "Maquette de l'interface StockPilot",
+      en: 'StockPilot interface mockup'
     }
   },
   {
@@ -124,7 +132,12 @@ export const projects: Project[] = [
       fr: 'Next.js, Supabase, TypeScript, Capacitor',
       en: 'Next.js, Supabase, TypeScript, Capacitor'
     },
-    href: 'https://kuma-rosy.vercel.app'
+    href: 'https://kuma-rosy.vercel.app',
+    image: '/images/projects/kuma.jpg',
+    imageAlt: {
+      fr: "Capture de la page d'accueil de Kuma",
+      en: 'Screenshot of the Kuma home page'
+    }
   },
   {
     name: {fr: 'Sigui', en: 'Sigui'},
@@ -140,6 +153,11 @@ export const projects: Project[] = [
       fr: 'Next.js, Supabase, Zustand, TypeScript',
       en: 'Next.js, Supabase, Zustand, TypeScript'
     },
-    href: 'https://sigui.vercel.app'
+    href: 'https://sigui.vercel.app',
+    image: '/images/projects/sigui.jpg',
+    imageAlt: {
+      fr: "Capture de la page d'accueil de Sigui",
+      en: 'Screenshot of the Sigui home page'
+    }
   }
 ];

@@ -2,6 +2,7 @@
 
 import {motion, useReducedMotion} from 'framer-motion';
 import {BarChart3, Boxes, ExternalLink, Globe, Sparkles} from 'lucide-react';
+import Image from 'next/image';
 import {useTranslations} from 'next-intl';
 import {useState} from 'react';
 import SectionHeading from '@/components/SectionHeading';
@@ -125,11 +126,23 @@ export default function Projects({locale}: Props) {
                   {...fade(index * 0.04)}
                   className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border-soft bg-background transition-all hover:-translate-y-1 hover:border-brand/60"
                 >
-                  <div className="flex h-36 items-center justify-center bg-[radial-gradient(circle_at_top_right,var(--primary-soft),transparent_60%)]">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-brand/30 bg-surface text-brand transition-transform group-hover:scale-105">
-                      <Icon aria-hidden="true" size={26} />
-                    </span>
-                  </div>
+                  {project.image && project.imageAlt ? (
+                    <div className="relative h-36 overflow-hidden border-b border-border-soft bg-surface">
+                      <Image
+                        src={project.image}
+                        alt={localized(project.imageAlt, locale)}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 33vw"
+                        className="object-cover object-top transition-transform group-hover:scale-105"
+                      />
+                    </div>
+                  ) : (
+                    <div className="flex h-36 items-center justify-center bg-[radial-gradient(circle_at_top_right,var(--primary-soft),transparent_60%)]">
+                      <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-brand/30 bg-surface text-brand transition-transform group-hover:scale-105">
+                        <Icon aria-hidden="true" size={26} />
+                      </span>
+                    </div>
+                  )}
 
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex flex-wrap items-center gap-2">

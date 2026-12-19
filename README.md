@@ -51,7 +51,10 @@ catégorie et le statut déclaré. Six projets (StockPilot, WhatsAuto, SchoolPay
 TeamClock, Kuma, Sigui) ont une description et une liste de technologies prises
 dans leurs README, `package.json` et `requirements.txt` sur le Bureau. Les liens
 publics vérifiés sont ceux de Kuma et Sigui ; les dépôt GitHub privés et les URL
-tunnel temporaires ne sont pas publiés. Aucune capture d'écran n'a été inventée.
+tunnel temporaires ne sont pas publiés. Trois visuels réels sont affichés depuis
+`public\images\projects\` : maquette StockPilot (fournie dans le projet) et
+captures des sites publics Kuma et Sigui. WhatsAuto, SchoolPay, TeamClock et
+LeadFlow n'ont pas de capture disponible et gardent une icône générique.
 
 La section Contact (`src/sections/Contact.tsx`) affiche les coordonnées réelles
 et un formulaire traduit FR/EN avec validation côté navigateur (nom, email,

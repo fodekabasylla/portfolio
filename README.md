@@ -7,7 +7,6 @@ Tailwind CSS, next-intl, Framer Motion et Lucide React.
 
 - Dépôt GitHub : https://github.com/fodekabasylla/portfolio
 - Site en production : https://portfolio-nine-ruddy-485k6twbuy.vercel.app
-- Domaine personnalisé : https://syllafodekaba.com (DNS à configurer chez le registrar)
 - Version française : https://portfolio-nine-ruddy-485k6twbuy.vercel.app/fr
 - Version anglaise : https://portfolio-nine-ruddy-485k6twbuy.vercel.app/en
 
@@ -63,34 +62,14 @@ clavier global. Les animations sont réduites si le système demande
 Variables d'environnement à définir sur Vercel :
 
 - `NEXT_PUBLIC_SITE_URL` : URL publique du site. Définie sur Vercel (Production)
-  à `https://syllafodekaba.com`. Sans valeur, l'URL Vercel automatique est
-  utilisée, puis localhost en dev.
-
-### Domaine personnalisé
-
-`syllafodekaba.com` et `www.syllafodekaba.com` sont ajoutés au projet Vercel ;
-`www` redirige vers le domaine principal en 308. La configuration DNS reste à
-appliquer chez le registrar :
-
-| Type | Nom | Valeur |
-| --- | --- | --- |
-| A | `@` | `216.198.79.1` |
-| A | `@` | `64.29.17.1` |
-| CNAME | `www` | `5d5f3ff69f01577e.vercel-dns-017.com.` |
-
-Autre solution : remplacer les nameservers par `ns1.vercel-dns.com` et
-`ns2.vercel-dns.com` (Vercel gère alors tout le DNS, y compris le CNAME `www`).
-Ne choisis cette option que si tu n'utilises pas les enregistrements email
-(MX) actuels du domaine, ou après les avoir recopiés chez Vercel.
-
-Vérification après propagation DNS :
-
-```powershell
-vercel domains verify syllafodekaba.com
-vercel domains verify www.syllafodekaba.com
-```
+  à `https://portfolio-nine-ruddy-485k6twbuy.vercel.app`. Sans valeur, l'URL
+  Vercel automatique est utilisée, puis localhost en dev.
 - `NEXT_PUBLIC_GA_ID` : identifiant Google Analytics. Tant qu'il est absent,
   aucun script Analytics n'est chargé.
+
+Un domaine personnalisé pourra être ajouté plus tard, une fois enregistré chez
+un registrar : il faudra alors le déclarer dans Vercel, configurer ses DNS et
+mettre à jour `NEXT_PUBLIC_SITE_URL`.
 
 ## Points encore à confirmer
 

@@ -50,11 +50,13 @@ les 8 projets communiqués par Fodé auxquels s'ajoute WhatsAuto, avec 4 filtres
 catégorie et le statut déclaré. Six projets (StockPilot, WhatsAuto, SchoolPay,
 TeamClock, Kuma, Sigui) ont une description et une liste de technologies prises
 dans leurs README, `package.json` et `requirements.txt` sur le Bureau. Les liens
-publics vérifiés sont ceux de Kuma et Sigui ; les dépôt GitHub privés et les URL
-tunnel temporaires ne sont pas publiés. Trois visuels réels sont affichés depuis
-`public\images\projects\` : maquette StockPilot (fournie dans le projet) et
-captures des sites publics Kuma et Sigui. WhatsAuto, SchoolPay, TeamClock et
-LeadFlow n'ont pas de capture disponible et gardent une icône générique.
+publics vérifiés sont ceux de Kuma et Sigui ; les dépôts GitHub privés et les URL
+tunnel temporaires ne sont pas publiés. Six visuels réels sont affichés depuis
+`public\images\projects\` : maquette StockPilot (fournie dans le projet),
+captures des sites publics Kuma et Sigui (page Bibliothèque), et captures des
+tableaux de bord WhatsAuto, SchoolPay et TeamClock prises en local (données de
+démonstration). LeadFlow n'a pas de capture disponible et garde une icône
+générique.
 
 La section Contact (`src/sections/Contact.tsx`) affiche les coordonnées réelles
 et un formulaire traduit FR/EN avec validation côté navigateur (nom, email,
@@ -97,9 +99,9 @@ mettre à jour `NEXT_PUBLIC_SITE_URL`.
   email du visiteur). Aucun envoi serveur. Si tu veux un envoi direct depuis le
   site plus tard, il faudra ajouter un service (Formspree/Resend) ou une route
   API avec validation et anti-spam côté serveur.
-- **Détails des projets** : StockPilot, SchoolPay, TeamClock, Kuma et Sigui sont
-  documentés, ainsi que WhatsAuto. LeadFlow reste sans description (aucun dossier
-  trouvé). Les captures et les liens des dépôts privés restent à fournir. Les
+- **Détails des projets** : StockPilot, WhatsAuto, SchoolPay, TeamClock, Kuma et
+  Sigui sont documentés. LeadFlow reste sans description (aucun dossier trouvé).
+  Les liens des dépôts privés restent à fournir (dépôts privés, non publiés). Les
   statuts « En cours / In progress » sont ceux déclarés par Fodé ; seuls Kuma et
   Sigui affichent un lien public vérifié.
 

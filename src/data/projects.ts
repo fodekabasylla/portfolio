@@ -79,6 +79,11 @@ export const projects: Project[] = [
     stack: {
       fr: 'React, Django, Celery, Redis, PostgreSQL, API WhatsApp Cloud',
       en: 'React, Django, Celery, Redis, PostgreSQL, WhatsApp Cloud API'
+    },
+    image: '/images/projects/whatsauto.jpg',
+    imageAlt: {
+      fr: 'Capture du tableau de bord WhatsAuto',
+      en: 'Screenshot of the WhatsAuto dashboard'
     }
   },
   {
@@ -101,6 +106,11 @@ export const projects: Project[] = [
     stack: {
       fr: 'React, Django REST Framework, PostgreSQL, openpyxl',
       en: 'React, Django REST Framework, PostgreSQL, openpyxl'
+    },
+    image: '/images/projects/schoolpay.jpg',
+    imageAlt: {
+      fr: 'Capture du tableau de bord SchoolPay',
+      en: 'Screenshot of the SchoolPay dashboard'
     }
   },
   {
@@ -116,6 +126,11 @@ export const projects: Project[] = [
     stack: {
       fr: 'React, TypeScript, Django, Redis, PostgreSQL, Dexie',
       en: 'React, TypeScript, Django, Redis, PostgreSQL, Dexie'
+    },
+    image: '/images/projects/teamclock.jpg',
+    imageAlt: {
+      fr: 'Capture du tableau de bord TeamClock',
+      en: 'Screenshot of the TeamClock dashboard'
     }
   },
   {
@@ -156,8 +171,8 @@ export const projects: Project[] = [
     href: 'https://sigui.vercel.app',
     image: '/images/projects/sigui.jpg',
     imageAlt: {
-      fr: "Capture de la page d'accueil de Sigui",
-      en: 'Screenshot of the Sigui home page'
+      fr: 'Capture de la page Bibliothèque de Sigui',
+      en: 'Screenshot of the Sigui library page'
     }
   }
 ];
